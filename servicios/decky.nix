@@ -4,6 +4,28 @@
   estado = "/var/lib/decky-loader";
   catalogo = pkgs.writeText "decky-complementos.json" (builtins.toJSON (import ./decky-complementos.nix));
   temasSteam = "${usuario.home}/.local/share/decky-themes";
+  prepararAnimaciones = pkgs.writeText "korunix-decky-animaciones.py" ''
+    from pathlib import Path
+    import sys
+
+    archivo = Path(sys.argv[1])
+    if not archivo.is_file():
+        sys.exit(0)
+
+    with archivo.open("r+", encoding="utf-8") as entrada:
+        codigo = entrada.read()
+        original = "    os.symlink(path, override_path)"
+        reemplazo = "    shutil.copyfile(path, override_path)"
+        if reemplazo in codigo:
+            sys.exit(0)
+        if codigo.count(original) != 1 or "import os\n" not in codigo:
+            sys.exit("Korunix: esta versión de Animation Changer no necesita o no admite el ajuste.")
+        nuevo = codigo.replace("import os\n", "import os\nimport shutil\n", 1).replace(original, reemplazo, 1)
+        compile(nuevo, str(archivo), "exec")
+        entrada.seek(0)
+        entrada.write(nuevo)
+        entrada.truncate()
+  '';
   prepararTemas = pkgs.writeShellScript "korunix-decky-themes" ''
     set -eu
     steamui=${lib.escapeShellArg "${usuario.home}/.local/share/Steam/steamui"}
@@ -104,6 +126,8 @@ in {
     unitConfig.RequiresMountsFor = temasSteam;
     preStart = ''
       ${pkgs.util-linux}/bin/runuser -u ${lib.escapeShellArg usuario.name} -- ${prepararTemas}
+      # Guardar las animaciones directamente donde Steam las busca.
+      ${pkgs.util-linux}/bin/runuser -u ${lib.escapeShellArg usuario.name} -- ${pkgs.python3}/bin/python3 ${prepararAnimaciones} "${estado}/plugins/SDH-AnimationChanger/main.py" || echo "Korunix: no se pudo ajustar Animation Changer." >&2
     '';
     environment = {
       UNPRIVILEGED_USER = usuario.name;
