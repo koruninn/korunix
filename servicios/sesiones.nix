@@ -32,6 +32,21 @@
     exec ${pkgs.systemd}/bin/loginctl --no-ask-password terminate-session "$sesion"
   '';
 in {
+  # Acortar la transición a Steam sin cambiar el inicio de los demás escritorios.
+  nixpkgs.overlays = [
+    (final: prev: {
+      gdm = prev.gdm.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace daemon/gdm-wayland-session.c \
+            --replace-fail 'g_debug ("gdm-wayland-session: Will register display in %d seconds", REGISTER_DISPLAY_TIMEOUT);' \
+              'guint timeout = g_str_has_suffix (state->session_command, "/bin/steam-gamescope") ? 3 : REGISTER_DISPLAY_TIMEOUT; g_debug ("gdm-wayland-session: Will register display in %d seconds", timeout);' \
+            --replace-fail 'g_timeout_add_seconds_once (REGISTER_DISPLAY_TIMEOUT,' \
+              'g_timeout_add_seconds_once (timeout,'
+        '';
+      });
+    })
+  ];
+
   programs.steam = {
     gamescopeSession = {
       enable = true;
