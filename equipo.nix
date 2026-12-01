@@ -8,9 +8,6 @@
 
   steamConMillennium = false;
 
-  # Pantalla de inicio de sesión. false permite volver a GDM.
-  usarNoctaliaGreeter = true;
-
   # GNOME queda seleccionado, pero podemos elegir Steam o Umbriel.
   sesionPredeterminada = "gnome";
   inicioAutomaticoSteam = false;

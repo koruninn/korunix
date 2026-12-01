@@ -27,15 +27,13 @@
 
     sesion="$(${pkgs.systemd}/bin/loginctl show-session "$sesion" -p Id --value)"
     [ -n "$sesion" ] || exit 1
-    echo "Korunix: solicitando fin de la sesión $sesion para regresar al selector."
+    echo "Korunix: solicitando fin de la sesión $sesion para regresar a GDM."
     # Volver a la pantalla de inicio de sesión.
     exec ${pkgs.systemd}/bin/loginctl --no-ask-password terminate-session "$sesion"
   '';
 in {
-  imports = [./greeter.nix];
-
   # Acortar la transición a Steam sin cambiar el inicio de los demás escritorios.
-  nixpkgs.overlays = lib.optionals (!(equipo.usarNoctaliaGreeter or false)) [
+  nixpkgs.overlays = [
     (final: prev: {
       gdm = prev.gdm.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
@@ -71,7 +69,7 @@ in {
   services.displayManager = {
     defaultSession = if (equipo.inicioAutomaticoSteam or false) then "steam" else equipo.sesionPredeterminada or "gnome";
     autoLogin = {
-      enable = !(equipo.usarNoctaliaGreeter or false) && (equipo.inicioAutomaticoSteam or false);
+      enable = equipo.inicioAutomaticoSteam or false;
       user = "koru";
     };
     gdm.autoLogin.delay = 10;
