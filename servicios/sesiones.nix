@@ -67,7 +67,7 @@ in {
   environment.systemPackages = [salirDeSteam];
 
   services.displayManager = {
-    defaultSession = equipo.sesionPredeterminada or "steam";
+    defaultSession = if (equipo.inicioAutomaticoSteam or false) then "steam" else equipo.sesionPredeterminada or "gnome";
     autoLogin = {
       enable = equipo.inicioAutomaticoSteam or false;
       user = "koru";

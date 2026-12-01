@@ -4,8 +4,8 @@
 
   steamConMillennium = false;
 
-  # Steam queda seleccionado, pero no se abre solo.
-  sesionPredeterminada = "steam";
+  # GNOME queda seleccionado, pero podemos elegir Steam o Umbriel.
+  sesionPredeterminada = "gnome";
   inicioAutomaticoSteam = false;
 
   habilitarUmbriel = true;
