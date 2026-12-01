@@ -35,6 +35,14 @@ in {
   # Acortar la transición a Steam sin cambiar el inicio de los demás escritorios.
   nixpkgs.overlays = [
     (final: prev: {
+      # Orden del selector sin cambiar los nombres ni las sesiones.
+      gnome-shell = prev.gnome-shell.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace js/gdm/loginDialog.js \
+            --replace-fail 'sessions.sort((a, b) => a.sessionName.localeCompare(b.sessionName));' \
+              'const order = ["steam", "umbriel", "gnome"]; const rank = id => order.includes(id) ? order.indexOf(id) : order.length; sessions.sort((a, b) => rank(a.id) - rank(b.id) || a.sessionName.localeCompare(b.sessionName));'
+        '';
+      });
       gdm = prev.gdm.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
           substituteInPlace daemon/gdm-wayland-session.c \
