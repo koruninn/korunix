@@ -8,8 +8,6 @@ in {
     fsType = "ext4";
     options = [
       "nofail"
-      "x-systemd.automount"
-      "x-systemd.idle-timeout=10s"
       "x-systemd.device-timeout=5s"
       "x-systemd.mount-timeout=15s"
       "x-systemd.device-bound"
@@ -21,8 +19,8 @@ in {
     ];
   };
 
-  # Evitar que el escritorio monte la tarjeta por su cuenta.
+  # Montar al insertar la tarjeta, sin esperar a que Steam intente acceder.
   services.udev.extraRules = ''
-    ACTION=="add|change", SUBSYSTEM=="block", ENV{ID_FS_LABEL}=="EmuDeck", ENV{ID_FS_TYPE}=="ext4", ENV{UDISKS_AUTO}="0"
+    ACTION=="add|change", SUBSYSTEM=="block", ENV{ID_FS_LABEL}=="EmuDeck", ENV{ID_FS_TYPE}=="ext4", ENV{UDISKS_AUTO}="0", TAG+="systemd", ENV{SYSTEMD_WANTS}+="run-media-${usuario}-EmuDeck.mount"
   '';
 }
