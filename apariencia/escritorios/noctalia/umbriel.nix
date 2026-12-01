@@ -244,11 +244,11 @@
       }
       {
         match.is_focused = false;
-        opacity = 0.85;
+        opacity = 0.90;
       }
       {
         match.is_focused = true;
-        opacity = 0.90;
+        opacity = 0.95;
       }
       {
         match.app_id = "^dev.noctalia.Noctalia$";
