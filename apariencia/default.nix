@@ -1,4 +1,5 @@
 {
+  equipo,
   lib,
   pkgs,
   ...
@@ -20,7 +21,7 @@
   };
   console.keyMap = "es";
 
-  services.displayManager.gdm.enable = true;
+  services.displayManager.gdm.enable = !(equipo.usarNoctaliaGreeter or false);
 
   environment.systemPackages = with pkgs; [
     gnomeExtensions.dash-to-dock

@@ -22,7 +22,7 @@ Korunix no lo utiliza. Toda la configuración se gestiona desde los propios mód
 
 ## Escritorios
 
-Desde la pantalla de inicio de sesión puedes elegir entre tres sesiones.
+Desde Noctalia Greeter puedes elegir entre tres sesiones. La pantalla comparte los colores y el fondo de Noctalia. Si prefieres GDM, cambia `usarNoctaliaGreeter` a `false` en `equipo.nix`.
 
 ### Umbriel + Noctalia
 
@@ -115,7 +115,7 @@ No es una distribución independiente, sino una configuración de NixOS.
 - [rEFInd](https://www.rodsbooks.com/refind/), [Minimal ROG](https://github.com/Paradox-AT/rEFInd-minimal-rog) y [UsbXbox360Dxe](https://github.com/jlobue10/UsbXbox360Dxe).
 
 - [NixOS y Nixpkgs](https://github.com/NixOS/nixpkgs) y [NixOS Hardware](https://github.com/NixOS/nixos-hardware).
-- [Umbriel](https://github.com/noctalia-dev/umbriel), [Noctalia](https://github.com/noctalia-dev/noctalia), [Luciole](https://github.com/noctalia-dev/luciole) y [GNOME](https://www.gnome.org/).
+- [Umbriel](https://github.com/noctalia-dev/umbriel), [Noctalia](https://github.com/noctalia-dev/noctalia), [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter), [Luciole](https://github.com/noctalia-dev/luciole) y [GNOME](https://www.gnome.org/).
 - [Hatter](https://github.com/Mibea/Hatter), [Bibata](https://github.com/ful1e5/Bibata_Cursor) y [ChromaLeon](https://github.com/Fabito02/ChromaLeon).
 - [Handheld Daemon](https://github.com/hhd-dev/hhd), [Gamescope](https://github.com/ValveSoftware/gamescope), [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) y [EmuDeck](https://github.com/dragoonDorise/EmuDeck).
 - [CSS Loader](https://github.com/DeckThemes/SDH-CssLoader) y los autores de los [temas de DeckThemes](https://deckthemes.com/).

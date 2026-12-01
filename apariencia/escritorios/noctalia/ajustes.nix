@@ -46,7 +46,7 @@
       alpha = 0.55;
     };
 
-    greeter_sync.auto_sync = false;
+    greeter_sync.auto_sync = equipo.usarNoctaliaGreeter or false;
 
     panel = {
       transparency_mode = "glass";
