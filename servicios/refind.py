@@ -80,6 +80,7 @@ def generar():
         lineas.extend([
             f'menuentry "{nombre}" {{',
             "    icon /EFI/refind/themes/rEFInd-minimal-rog/icons/os_nixos.png",
+            "    graphics on",
             f"    loader {linux}",
             f"    initrd {initrd}",
             f'    options "{opciones}"',
