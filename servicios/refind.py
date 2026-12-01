@@ -52,7 +52,7 @@ def generar():
         if not all(p.startswith("/") and (esp / p.lstrip("/")).is_file()
                    for p in linux + initrd):
             continue
-        nombre = f"NixOS - Generación {gen[1]}"
+        nombre = f"NixOS - Generacion {gen[1]}"
         titulo = campos.get("title", ["NixOS"])[0]
         if titulo != "NixOS":
             nombre += " - " + titulo.replace('"', "")
@@ -73,7 +73,9 @@ def generar():
         "scanfor manual",
         "default_selection 1",
         "showtools reboot,shutdown,firmware",
-        "max_tags 0",
+        "max_tags 4",
+        "hideui badges",
+        "use_graphics_for linux",
         "",
     ]
     for _, _, nombre, linux, initrd, opciones in entradas:
