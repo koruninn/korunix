@@ -84,7 +84,7 @@ El tema de iconos es Hatter y el cursor es Bibata.
 
 La Ally puede utilizar rEFInd con el tema Minimal ROG. El menú comparte las generaciones de NixOS con systemd-boot, que sigue disponible como respaldo.
 
-Tras reconstruir, `sudo korunix-refind probar` permite probar el nuevo menú en el próximo arranque sin cambiar el orden habitual. Si funciona bien con el mando, `sudo korunix-refind activar` lo deja como primera opción. `sudo korunix-refind desactivar` vuelve al orden anterior sin rEFInd.
+En `equipo.nix`, `refind = true;` deja rEFInd como menú principal y `refindMando = true;` habilita el mando integrado. Si prefieres volver a systemd-boot, cambia `refind` a `false` y reconstruye Korunix.
 
 ## Otros detalles
 

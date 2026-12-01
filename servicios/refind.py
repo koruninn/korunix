@@ -16,12 +16,12 @@ def ejecutar(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
-def comprobar_esp():
+def comprobar_esp(habilitado):
     if os.geteuid() != 0:
         raise SystemExit("Ejecuta este comando con sudo.")
     if not esp.is_mount():
         raise SystemExit("La partición de arranque no está montada.")
-    if not (ruta / "refind_x64.efi").is_file():
+    if habilitado and not (ruta / "refind_x64.efi").is_file():
         raise SystemExit("Todavía no se ha instalado rEFInd.")
     if not (esp / "EFI/systemd/systemd-bootx64.efi").is_file():
         raise SystemExit("No se encontró systemd-boot para el respaldo.")
@@ -134,8 +134,6 @@ def registrar():
 
 
 def cambiar(modo):
-    if not (ruta / "refind.conf").is_file():
-        raise SystemExit("Falta la configuración de rEFInd. Reconstruye Korunix.")
     if modo == "desactivar":
         numero, orden = estado()
         if numero in orden:
@@ -146,20 +144,17 @@ def cambiar(modo):
         print("Se conserva el orden de arranque anterior sin rEFInd.")
         return
     numero, orden = registrar()
-    if modo == "probar":
-        ejecutar("efibootmgr", "-n", numero)
-        print("El próximo arranque usará rEFInd una sola vez.")
-    elif modo == "activar":
-        ejecutar("efibootmgr", "-o", ",".join([numero] + [n for n in orden if n != numero]))
-        print("rEFInd queda como primera opción. systemd-boot sigue disponible.")
+    nuevo = [numero] + [n for n in orden if n != numero]
+    if nuevo != orden:
+        ejecutar("efibootmgr", "-o", ",".join(nuevo))
+    print("rEFInd queda como primera opción. systemd-boot sigue disponible.")
 
 
 if __name__ == "__main__":
     modo = sys.argv[2] if len(sys.argv) == 3 else ""
-    if modo not in ("generar", "probar", "activar", "desactivar"):
-        raise SystemExit("Uso: korunix-refind {probar|activar|desactivar}")
-    comprobar_esp()
-    if modo == "generar":
+    if modo not in ("activar", "desactivar"):
+        raise SystemExit("Modo de arranque no válido.")
+    comprobar_esp(modo == "activar")
+    if modo == "activar":
         generar()
-    else:
-        cambiar(modo)
+    cambiar(modo)
