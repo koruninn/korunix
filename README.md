@@ -80,6 +80,12 @@ Los fondos están divididos en dos colecciones, una para el día y otra para la 
 
 El tema de iconos es Hatter y el cursor es Bibata.
 
+## Arranque
+
+La Ally puede utilizar rEFInd con el tema Minimal ROG. El menú comparte las generaciones de NixOS con systemd-boot, que sigue disponible como respaldo.
+
+Tras reconstruir, `sudo korunix-refind probar` permite probar el nuevo menú en el próximo arranque sin cambiar el orden habitual. Si funciona bien con el mando, `sudo korunix-refind activar` lo deja como primera opción. `sudo korunix-refind desactivar` vuelve al orden anterior sin rEFInd.
+
 ## Otros detalles
 
 - Reducción de ruido del micrófono.
@@ -105,6 +111,8 @@ No es una distribución independiente, sino una configuración de NixOS.
 - [EmuDeck](docs/emudeck.md)
 
 ## Créditos
+
+- [rEFInd](https://www.rodsbooks.com/refind/), [Minimal ROG](https://github.com/Paradox-AT/rEFInd-minimal-rog) y [UsbXbox360Dxe](https://github.com/jlobue10/UsbXbox360Dxe).
 
 - [NixOS y Nixpkgs](https://github.com/NixOS/nixpkgs) y [NixOS Hardware](https://github.com/NixOS/nixos-hardware).
 - [Umbriel](https://github.com/noctalia-dev/umbriel), [Noctalia](https://github.com/noctalia-dev/noctalia), [Luciole](https://github.com/noctalia-dev/luciole) y [GNOME](https://www.gnome.org/).

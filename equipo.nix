@@ -2,6 +2,9 @@
   canal = "unstable";
   arquitectura = "x86_64-linux";
 
+  # Menú de arranque gráfico para la Ally.
+  refind = true;
+
   steamConMillennium = false;
 
   # GNOME queda seleccionado, pero podemos elegir Steam o Umbriel.
