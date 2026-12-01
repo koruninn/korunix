@@ -4,8 +4,7 @@
 
   # Menú de arranque gráfico para la Ally.
   refind = true;
-  # El controlador UEFI bloquea el menú en esta Ally.
-  refindMando = false;
+  refindMando = true;
 
   steamConMillennium = false;
 
