@@ -4,6 +4,7 @@
 
   # Menú de arranque gráfico para la Ally.
   refind = true;
+  refindMando = true;
 
   steamConMillennium = false;
 
