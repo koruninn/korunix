@@ -90,8 +90,10 @@ No basta con cambiar el nombre en un solo archivo. Hay servicios y rutas que uti
 | `canal` | `stable` para NixOS 26.05 o `unstable` para la rama que recibe paquetes más recientes. AAGL utiliza la rama correspondiente. |
 | `arquitectura` | El tipo de procesador. La Ally usa `x86_64-linux`. |
 | `habilitarUmbriel` | Activa o desactiva Umbriel. |
-| `sesionPredeterminada` | El escritorio o sesión seleccionado al iniciar. |
-| `inicioAutomaticoSteam` | Permite iniciar la sesión de Steam sin pasar por la pantalla de inicio de sesión. |
+| `sesionPredeterminada` | La sesión que aparece seleccionada cada vez que se inicia sesión. En Veskalia es `steam`. |
+| `inicioAutomaticoSteam` | Inicia Steam automáticamente si está activado. Se mantiene desactivado. |
+| `refind` | Utiliza rEFInd con Snow como menú de arranque. Si está desactivado, se conserva systemd-boot. |
+| `refindMando` | Permite utilizar el mando integrado de la Ally en rEFInd. |
 | `steamConMillennium` | Activa la integración de Millennium con Steam. |
 | `navegadorPredeterminado` | El navegador que se abre por defecto. |
 | `pantalla` | Nombre de la pantalla, resolución, frecuencia y escala. |
@@ -119,7 +121,9 @@ Si lo cambias, sustituye también `veskalia` en los comandos de esta guía y en 
 
 La microSD de los emuladores se reconoce por la etiqueta EmuDeck. Si ya tienes una tarjeta preparada, consérvala sin formatear. Korunix instala las dependencias necesarias; sigue la [guía de EmuDeck](emudeck.md) para recuperar tu instalación y añadir la tarjeta a Steam.
 
-### Suspensión
+### Mandos, luces y suspensión
+
+HHD gestiona los mandos y las luces RGB. En el modo consola, pulsa dos veces el botón Armoury Crate para abrir sus ajustes. También puedes abrir HHD desde GNOME o Umbriel. No hace falta instalar HueSync.
 
 Una pulsación corta del botón de encendido suspende el equipo y otra lo reactiva. Korunix configura HHD para dejar esa función al sistema y mantiene desactivado el lector de huellas, que interfería con el botón.
 
@@ -142,19 +146,19 @@ Si falta una dependencia en `flake.lock`, puedes registrarla con `nix flake lock
 Primero comprueba la configuración:
 
 ```sh
-nix flake check --no-build
+nix flake check --no-build --no-update-lock-file
 ```
 
 Luego construye el sistema sin cambiar el que estás utilizando:
 
 ```sh
-nix build .#nixosConfigurations.veskalia.config.system.build.toplevel --no-link
+nix build .#nixosConfigurations.veskalia.config.system.build.toplevel --no-link --no-update-lock-file
 ```
 
 Si los dos comandos terminan sin errores, puedes aplicar la configuración:
 
 ```sh
-sudo nixos-rebuild switch --flake .#veskalia
+sudo nixos-rebuild switch --flake .#veskalia --no-update-lock-file
 ```
 
 `nixos-rebuild` construye y activa NixOS. `--flake .#veskalia` indica que debe utilizar el flake de la carpeta actual y la configuración llamada `veskalia`.
@@ -168,7 +172,7 @@ cd ~/.korunix
 just sincronizar
 ```
 
-Este comando ejecuta `git pull --ff-only` y luego `just switch`. Si Git no puede descargar los cambios sin conflictos, se detiene antes de reconstruir. No actualiza las dependencias por su cuenta.
+Este comando ejecuta `git pull --ff-only` y luego `just switch`. Si Git no puede descargar los cambios sin conflictos, se detiene antes de reconstruir. No actualiza las dependencias por su cuenta. Si el repositorio incorpora una dependencia nueva y Nix indica que falta en `flake.lock`, ejecuta `nix flake lock` y luego `just switch`. No hace falta actualizar todo otra vez.
 
 Si Git avisa de que tus cambios locales serían sobrescritos, guárdalos antes de actualizar. Puedes usar una rama propia o guardarlos temporalmente con `git stash push -u`, hacer el pull y recuperarlos con `git stash apply`. Si aparecen conflictos, resuélvelos antes de reconstruir. No borres el stash hasta comprobar que recuperaste tus cambios.
 
@@ -190,7 +194,11 @@ Si solo quieres actualizar las versiones de Nixpkgs de la rama unstable sin apli
 nix flake update nixpkgs
 ```
 
-Después, ejecuta `just switch` cuando quieras aplicar esas versiones. Guarda `flake.lock` en Git si quieres conservar exactamente la actualización.
+Después, ejecuta `just switch` cuando quieras aplicar esas versiones. En la rama estable, el input equivalente es `nixpkgs-stable`. Guarda `flake.lock` en Git si quieres conservar exactamente la actualización.
+
+AAGL utiliza `main` con unstable y `release-26.05` con stable, de acuerdo con las ramas declaradas en `flake.nix`. Cuando Nixpkgs unstable cambia de versión, AAGL puede tardar en adaptar su comprobación de compatibilidad. La advertencia no significa por sí sola que la actualización haya fallado.
+
+Si quieres preparar una configuración para el siguiente reinicio sin cambiar la sesión que estás utilizando, ejecuta `just arranque`. Después reinicia cuando te convenga.
 
 ## 6. Comandos rápidos
 
@@ -226,7 +234,7 @@ just volver
 
 `just volver` no revierte `flake.lock` ni los archivos del repositorio. Si quieres mantener los cambios revertidos al reconstruir de nuevo, también debes recuperar la configuración anterior en Git.
 
-Si NixOS no arranca, elige una generación anterior desde el menú de arranque.
+Si NixOS no arranca, elige una generación anterior desde el menú de rEFInd. También puedes elegir `systemd-boot (respaldo)`. Si rEFInd no reconoce ninguna generación compatible durante una reconstrucción, el script deja de seleccionarlo como menú principal para conservar el arranque de respaldo. No borres generaciones hasta comprobar que puedes arrancar y utilizar la más reciente.
 
 `just limpiar` elimina todas las generaciones de NixOS salvo la última, actualiza el menú de arranque y libera el espacio que ya no se utiliza. Para evitar borrar una generación de recuperación antes de comprobar la nueva, primero debes haber arrancado con la última generación. Después de limpiar, `just volver` no podrá recuperar una generación anterior hasta que se cree otra. Korunix sigue limpiando automáticamente cada semana las generaciones de más de 30 días.
 

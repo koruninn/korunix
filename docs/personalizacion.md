@@ -91,7 +91,7 @@ Nix Flatpak es un ejemplo que ya está en Korunix.
 
 Si el proyecto no proporciona un módulo de NixOS, pero sí un paquete, puedes instalarlo mediante `environment.systemPackages`.
 
-Luciole y Figma Linux Next funcionan de esta manera. Su dependencia está declarada en `flake.nix` y se utiliza desde [luciole.nix](../apariencia/escritorios/noctalia/luciole.nix). Esta es una versión reducida de ese método:
+Luciole y Figma Linux Next funcionan de esta manera. Sus dependencias están declaradas en `flake.nix` y se utilizan desde [luciole.nix](../apariencia/escritorios/noctalia/luciole.nix) y [figma.nix](../aplicaciones/figma.nix), respectivamente. Esta es una versión reducida de ese método:
 
 ```nix
 {inputs, pkgs, ...}: {
@@ -114,8 +114,8 @@ Después de añadir un input y los archivos necesarios, ejecuta estos comandos d
 
 ```sh
 nix flake lock
-nix flake check --no-build
-nix build .#nixosConfigurations.veskalia.config.system.build.toplevel --no-link
+nix flake check --no-build --no-update-lock-file
+nix build .#nixosConfigurations.veskalia.config.system.build.toplevel --no-link --no-update-lock-file
 just switch
 ```
 
@@ -127,7 +127,7 @@ Para actualizar únicamente un proyecto, utiliza su nombre en `inputs`. Por ejem
 nix flake update figma-linux-next
 ```
 
-Después comprueba la configuración con `nix flake check --no-build` y aplícala con `just switch`. Para actualizar todas las dependencias y aplicar el sistema en un solo paso, usa `just actualizar`. Si la dirección del input incluye un commit concreto, como ocurre con Luciole, actualizar el lock no cambia ese commit. Tendrás que modificar la dirección si quieres pasar a otra revisión.
+Después comprueba la configuración con `nix flake check --no-build` y aplícala con `just switch`. Para actualizar todas las dependencias y aplicar el sistema en un solo paso, usa `just actualizar`. Si la dirección del input incluye un commit concreto, como ocurre con Luciole y Umbriel, actualizar el lock no cambia ese commit. Tendrás que modificar la dirección si quieres pasar a otra revisión. Lo mismo ocurre con los proyectos descargados mediante `builtins.fetchGit` con una revisión fija, como GJS OSK y Snow.
 
 Para quitar un programa instalado mediante un flake, elimina su paquete o módulo de la configuración. Si ya no se utiliza ese input en ningún otro archivo, elimínalo también de `flake.nix` y ejecuta `nix flake lock` antes de reconstruir.
 
@@ -143,7 +143,7 @@ Abre [aplicaciones/flatpak.nix](../aplicaciones/flatpak.nix) y añade el identif
     "com.usebottles.bottles"
 ```
 
-Guarda el archivo y ejecuta `just switch`. Para dejar de gestionar una aplicación desde Korunix, quítala de la lista. Si sigue instalada, puedes desinstalarla desde la tienda de aplicaciones o con `flatpak uninstall` seguido de su identificador.
+Guarda el archivo y ejecuta `just switch`. Las aplicaciones Flatpak se actualizan cada semana y también al ejecutar `just actualizar`. Para dejar de gestionar una aplicación desde Korunix, quítala de la lista. Si sigue instalada, puedes desinstalarla desde la tienda de aplicaciones o con `flatpak uninstall` seguido de su identificador.
 
 ### AppImage
 
@@ -197,7 +197,7 @@ Por ejemplo, para desactivar Umbriel:
 habilitarUmbriel = false;
 ```
 
-La sesión seleccionada al iniciar y el inicio automático de Steam también se cambian desde ese archivo. La configuración de Steam a pantalla completa está en [servicios/sesiones.nix](../servicios/sesiones.nix).
+`sesionPredeterminada = "steam";` hace que Steam aparezca seleccionado cada vez que vuelves a GDM, incluso si estabas en otro escritorio. `inicioAutomaticoSteam = false;` mantiene la pantalla de inicio de sesión para poder elegir. La configuración del selector y de Steam a pantalla completa está en [servicios/sesiones.nix](../servicios/sesiones.nix).
 
 ### Modo consola
 
@@ -208,6 +208,10 @@ La lista `plugins` indica qué complementos instalar y la lista `temas` contiene
 Korunix descarga los complementos y temas que faltan al iniciar Decky. Necesitas internet para descargarlos, pero no para seguir utilizando los que ya tienes. Puedes seguir cambiando sus preferencias y actualizándolos desde Steam.
 
 Si quieres dejar de recuperar un complemento o tema, elimina su entrada de la lista. Esto no lo desinstala: puedes quitarlo desde Decky o CSS Loader. Los datos y las cuentas personales de los complementos no se guardan en el repositorio.
+
+Para volver al selector de escritorios, usa la opción de Steam para cambiar al escritorio. Korunix cierra la sesión de Gamescope y regresa a GDM, donde puedes elegir Umbriel o GNOME.
+
+Las luces RGB se controlan desde HHD. Pulsa dos veces el botón Armoury Crate para abrir sus ajustes en el modo consola. La configuración de HHD está en [servicios/mandos.nix](../servicios/mandos.nix). HueSync ya no forma parte de la lista de complementos. Si lo tienes instalado de antes, puedes quitarlo desde Decky.
 
 ### Aplicaciones fijadas
 
@@ -237,9 +241,19 @@ Los atajos de teclado de Umbriel están en [umbriel.nix](../apariencia/escritori
 
 Los paneles, el dock y los widgets de Noctalia están en [ajustes.nix](../apariencia/escritorios/noctalia/ajustes.nix). Sus complementos están en [plugins.nix](../apariencia/escritorios/noctalia/plugins.nix).
 
+La opacidad de las ventanas se configura en `window_rule` de `umbriel.nix`: 95 % para la ventana activa y 90 % para las demás. Noctalia genera la paleta de Umbriel en `~/.config/umbriel/noctalia.toml`. Korunix adapta su plantilla en [noctalia.nix](../apariencia/escritorios/noctalia/noctalia.nix) a la versión de Umbriel instalada, sin los colores de la barra de título que todavía no reconoce.
+
+Si cambias los ajustes de Umbriel, puedes comprobarlos con:
+
+```sh
+umbriel config validate
+```
+
 ### GNOME
 
 Los ajustes de GNOME y sus extensiones están principalmente en [apariencia/default.nix](../apariencia/default.nix).
+
+GJS OSK se instala desde una revisión del proyecto compatible con GNOME 51. Su paquete y su activación están en ese mismo archivo. Si ya existía una copia instalada manualmente, Korunix la guarda en `~/.local/state/korunix` para evitar que sustituya a la versión del sistema.
 
 GSConnect se configura en ese mismo archivo mediante la opción `programs.kdeconnect`, con el paquete `pkgs.gnomeExtensions.gsconnect`. Para compartir archivos con el iPhone utilizo LocalSend.
 
@@ -259,6 +273,12 @@ just switch
 Noctalia genera los colores del escritorio a partir del fondo. [apariencia/fondos.nix](../apariencia/fondos.nix) sincroniza los fondos y colores entre los escritorios, y [apariencia/modo-solar.py](../apariencia/modo-solar.py) calcula el amanecer y el anochecer para GNOME.
 
 El tema de iconos se configura en [hatter.nix](../apariencia/hatter.nix) y el cursor en [cursor.nix](../apariencia/cursor.nix).
+
+## Cambiar el menú de arranque
+
+El tema Snow y los iconos de rEFInd están configurados en [servicios/refind.nix](../servicios/refind.nix). Allí puedes modificar el tamaño del logo y el borde de selección. [servicios/refind.py](../servicios/refind.py) genera las entradas a partir de las generaciones de systemd-boot y define la resolución, el tiempo de espera y los títulos.
+
+Si prefieres usar systemd-boot, cambia `refind = false;` en `equipo.nix` y ejecuta `just switch`. `refindMando` controla el controlador del mando cuando utilizas rEFInd. No necesitas editar directamente los archivos de la partición de arranque.
 
 ## Conectar el iPhone
 
@@ -326,7 +346,7 @@ Los primeros cuatro los proporciona NixOS. Los otros tres se pasan desde `flake.
 - `lib.nixosSystem` reúne los módulos para crear una configuración de NixOS.
 - `modules` contiene los archivos y carpetas que forman parte del sistema.
 
-El archivo `flake.lock` guarda las versiones exactas de los inputs. No hace falta editarlo a mano.
+El archivo `flake.lock` guarda las versiones exactas de los inputs. No hace falta editarlo a mano. `equipo.canal` selecciona el Nixpkgs que se usa para construir el sistema y también la rama de AAGL: `aagl` para unstable y `aagl-stable` para stable. Cambiar ese ajuste no cambia los commits fijados explícitamente en `flake.nix`.
 
 ### imports y default.nix
 
@@ -434,8 +454,8 @@ Desde la carpeta del repositorio, ejecuta estos comandos uno por uno:
 
 ```sh
 cd ~/.korunix
-nix flake check --no-build
-nix build .#nixosConfigurations.veskalia.config.system.build.toplevel --no-link
+nix flake check --no-build --no-update-lock-file
+nix build .#nixosConfigurations.veskalia.config.system.build.toplevel --no-link --no-update-lock-file
 just switch
 ```
 
