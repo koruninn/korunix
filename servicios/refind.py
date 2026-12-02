@@ -53,9 +53,6 @@ def generar():
                    for p in linux + initrd):
             continue
         nombre = f"NixOS - Generacion {gen[1]}"
-        titulo = campos.get("title", ["NixOS"])[0]
-        if titulo != "NixOS":
-            nombre += " - " + titulo.replace('"', "")
         entradas.append((int(gen[1]), archivo.name, nombre, linux[0], initrd[0], opciones[0]))
 
     if not entradas:
@@ -75,7 +72,9 @@ def generar():
         "default_selection 1",
         "showtools reboot,shutdown,firmware",
         "max_tags 4",
-        "hideui badges",
+        "hideui hints,badges",
+        "big_icon_size 128",
+        "small_icon_size 48",
         "use_graphics_for linux",
         "",
     ]

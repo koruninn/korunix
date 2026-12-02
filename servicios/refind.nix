@@ -28,6 +28,22 @@
   };
   iconos = lib.mapAttrs' (nombre: _: lib.nameValuePair "${rutaTema}/icons/${nombre}" "${tema}/icons/${nombre}")
     (lib.filterAttrs (_: tipo: tipo == "regular") (builtins.readDir "${tema}/icons"));
+  # Dejar espacio entre el logo y el borde de selección.
+  iconoNix = pkgs.runCommand "refind-nixos-icon.png" {
+    nativeBuildInputs = [pkgs.imagemagick];
+  } ''
+    magick "${pkgs.nixos-icons}/share/icons/hicolor/256x256/apps/nix-snowflake-white.png" \
+      -background none -trim +repage -resize 92x92 -gravity center -extent 128x128 PNG32:"$out"
+  '';
+  seleccion = pkgs.runCommand "refind-snow-seleccion" {
+    nativeBuildInputs = [pkgs.imagemagick];
+  } ''
+    mkdir -p "$out"
+    magick -size 144x144 xc:none -fill none -stroke white -strokewidth 3 \
+      -draw 'roundrectangle 5,5 138,138 20,20' PNG32:"$out/selection_big.png"
+    magick -size 64x64 xc:none -fill none -stroke white -strokewidth 2 \
+      -draw 'roundrectangle 3,3 60,60 10,10' PNG32:"$out/selection_small.png"
+  '';
   habilitado = equipo.refind or false;
 in lib.mkIf config.boot.loader.systemd-boot.enable {
   # Compartir las generaciones con systemd-boot y conservar el menú de emergencia.
@@ -36,13 +52,13 @@ in lib.mkIf config.boot.loader.systemd-boot.enable {
       "${ruta}/refind_x64.efi" = refind;
       # Mantener visibles los nombres de las generaciones y las flechas.
       "${rutaTema}/theme.conf" = pkgs.writeText "refind-snow.conf" (
-        builtins.replaceStrings ["hideui singleuser,hints,arrows,label,badges"] ["hideui badges"]
+        builtins.replaceStrings ["hideui singleuser,hints,arrows,label,badges"] ["hideui hints,badges"]
         (builtins.readFile "${tema}/theme.conf")
       );
-      "${rutaTema}/selection_big.png" = "${tema}/selection_big.png";
-      "${rutaTema}/selection_small.png" = "${tema}/selection_small.png";
+      "${rutaTema}/selection_big.png" = "${seleccion}/selection_big.png";
+      "${rutaTema}/selection_small.png" = "${seleccion}/selection_small.png";
       "${rutaTema}/background.png" = "${tema}/background.png";
-      "${rutaTema}/icons/os_nixos.png" = "${pkgs.nixos-icons}/share/icons/hicolor/256x256/apps/nix-snowflake-white.png";
+      "${rutaTema}/icons/os_nixos.png" = iconoNix;
     } // lib.optionalAttrs (equipo.refindMando or false) {
       "${ruta}/drivers_x64/UsbXbox360Dxe.efi" = mando;
     });
