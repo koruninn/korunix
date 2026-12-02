@@ -376,6 +376,12 @@ in lib.mkIf (equipo.habilitarUmbriel or false) {
         "$config_dir/outputs.toml"
     fi
 
+    # Quitar los colores de la barra de título de la paleta anterior.
+    if [ -f "$config_dir/noctalia.toml" ]; then
+      ${pkgs.util-linux}/bin/runuser -u ${usuario.name} -- \
+        ${pkgs.gnused}/bin/sed -i '/^\[colors\.title_bar\]$/,/^\[/ { /^\[colors\.title_bar\]$/d; /^\[/!d; }' "$config_dir/noctalia.toml"
+    fi
+
     if [ ! -e "$config_dir/noctalia.toml" ]; then
       printf '%s\n' '# Noctalia generará aquí la paleta de Umbriel.' > "$config_dir/noctalia.toml"
       chown ${usuario.name}:${usuario.group} "$config_dir/noctalia.toml"

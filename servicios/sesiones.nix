@@ -50,6 +50,12 @@ in {
               'guint timeout = g_str_has_suffix (state->session_command, "/bin/steam-gamescope") ? 3 : REGISTER_DISPLAY_TIMEOUT; g_debug ("gdm-wayland-session: Will register display in %d seconds", timeout);' \
             --replace-fail 'g_timeout_add_seconds_once (REGISTER_DISPLAY_TIMEOUT,' \
               'g_timeout_add_seconds_once (timeout,'
+          # No recuperar la última sesión utilizada como predeterminada.
+          substituteInPlace daemon/gdm-session.c \
+            --replace-fail 'if (self->saved_session != NULL) {' \
+              'if (!self->is_program_session && get_session_command_for_name (self, ${builtins.toJSON (equipo.sesionPredeterminada or "steam")}, "wayland", NULL)) return ${builtins.toJSON (equipo.sesionPredeterminada or "steam")}; if (self->saved_session != NULL) {' \
+            --replace-fail 'if (! get_session_command_for_name (self, session_name, self->saved_session_type, NULL)) {' \
+              'if (!self->is_program_session && get_session_command_for_name (self, ${builtins.toJSON (equipo.sesionPredeterminada or "steam")}, "wayland", NULL)) { if (self->selected_session == NULL) gdm_session_defaults_changed (self); else update_session_type (self); return; } if (! get_session_command_for_name (self, session_name, self->saved_session_type, NULL)) {'
         '';
       });
     })
@@ -75,7 +81,7 @@ in {
   environment.systemPackages = [salirDeSteam];
 
   services.displayManager = {
-    defaultSession = if (equipo.inicioAutomaticoSteam or false) then "steam" else equipo.sesionPredeterminada or "gnome";
+    defaultSession = if (equipo.inicioAutomaticoSteam or false) then "steam" else equipo.sesionPredeterminada or "steam";
     autoLogin = {
       enable = equipo.inicioAutomaticoSteam or false;
       user = "koru";

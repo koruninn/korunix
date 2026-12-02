@@ -1,6 +1,7 @@
 {
   config,
   equipo,
+  inputs,
   lib,
   pkgs,
   ...
@@ -86,7 +87,15 @@
     '';
   };
 in lib.mkIf (equipo.habilitarUmbriel or false) {
-  programs.noctalia.enable = true;
+  programs.noctalia = {
+    enable = true;
+    package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      # La versión de Umbriel aún no admite colors.title_bar.
+      postPatch = (old.postPatch or "") + ''
+        sed -i '/^\[colors\.title_bar\]$/,/^\[/ { /^\[colors\.title_bar\]$/d; /^\[/!d; }' assets/templates/umbriel/umbriel.toml
+      '';
+    });
+  };
   environment.systemPackages = with pkgs; [udiskie glib sshfs];
   environment.etc."noctalia/config.toml".source = noctaliaConfig;
 
