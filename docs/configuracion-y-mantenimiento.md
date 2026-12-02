@@ -161,20 +161,14 @@ sudo nixos-rebuild switch --flake .#veskalia
 
 ## 5. Actualizar Korunix
 
-Para descargar los cambios de GitHub, entra en la carpeta del repositorio y ejecuta:
+Para descargar los cambios de GitHub y aplicarlos:
 
 ```sh
 cd ~/.korunix
-git pull --ff-only origin main
+just sincronizar
 ```
 
-Si Git termina sin errores, aplica los cambios:
-
-```sh
-just switch
-```
-
-`git pull` actualiza los archivos. `just switch` actualiza el sistema con esos archivos. Son dos cosas distintas.
+Este comando ejecuta `git pull --ff-only` y luego `just switch`. Si Git no puede descargar los cambios sin conflictos, se detiene antes de reconstruir. No actualiza las dependencias por su cuenta.
 
 Si Git avisa de que tus cambios locales serían sobrescritos, guárdalos antes de actualizar. Puedes usar una rama propia o guardarlos temporalmente con `git stash push -u`, hacer el pull y recuperarlos con `git stash apply`. Si aparecen conflictos, resuélvelos antes de reconstruir. No borres el stash hasta comprobar que recuperaste tus cambios.
 
@@ -186,7 +180,9 @@ Las versiones de Nixpkgs y los demás proyectos se guardan en `flake.lock`. Para
 just actualizar
 ```
 
-Este comando actualiza `flake.lock`, construye el sistema y activa la nueva configuración. Si la actualización o la compilación falla, no se activa una nueva generación.
+Este comando actualiza `flake.lock`, construye y activa NixOS, y después actualiza las aplicaciones Flatpak del sistema. Si un paso falla, se detiene. Una compilación fallida no activa una nueva generación, pero `flake.lock` puede quedar actualizado. Si falla Flatpak después de activar NixOS, los cambios de NixOS permanecen aplicados.
+
+Las aplicaciones que gestionan sus propias actualizaciones, como Steam, EmuDeck y Gear Lever, se actualizan desde sus respectivos gestores. Los paquetes de NixOS se actualizan hasta la versión disponible en sus dependencias, no necesariamente hasta la última publicada por el autor.
 
 Si solo quieres actualizar las versiones de Nixpkgs de la rama unstable sin aplicarlas todavía:
 
@@ -194,19 +190,26 @@ Si solo quieres actualizar las versiones de Nixpkgs de la rama unstable sin apli
 nix flake update nixpkgs
 ```
 
+Después, ejecuta `just switch` cuando quieras aplicar esas versiones. Guarda `flake.lock` en Git si quieres conservar exactamente la actualización.
+
 ## 6. Comandos rápidos
 
-Just es una herramienta que permite guardar comandos largos bajo nombres cortos. Korunix la instala junto con el sistema. Los comandos están definidos en el [justfile](../justfile) y se ejecutan desde la carpeta del repositorio.
+Just es una herramienta que permite guardar comandos largos bajo nombres cortos. Korunix la instala junto con el sistema. Los comandos están definidos en el [justfile](../justfile) y se ejecutan desde la carpeta del repositorio. Escribe `just` para verlos. Las recetas de comprobación y reconstrucción usan las versiones de `flake.lock`; si añades una dependencia nueva, ejecuta `nix flake lock` antes.
 
 | Comando | Qué hace |
 | --- | --- |
-| `just revisar` | Comprueba que Nix puede leer y evaluar la configuración. |
-| `just probar` | Construye el sistema sin activarlo. |
+| `just` | Muestra los comandos disponibles. |
 | `just switch` | Construye y activa la configuración. |
-| `just actualizar` | Actualiza las dependencias, construye y activa el sistema. |
+| `just sincronizar` | Descarga los cambios de Git y los aplica. |
+| `just actualizar` | Actualiza las dependencias, aplica NixOS y actualiza Flatpak del sistema. |
+| `just arranque` | Prepara la configuración para el próximo reinicio sin activarla todavía. |
+| `just revisar` | Muestra los cambios locales y comprueba la configuración. |
+| `just probar` | Construye el sistema sin activarlo. |
+| `just temporal` | Activa los cambios solo en la sesión actual. |
+| `just estado` | Muestra el sistema en uso, las generaciones de arranque y los cambios locales. |
 | `just formatear` | Ordena el formato de los archivos Nix. |
-| `just volver` | Vuelve a la generación anterior del sistema. |
-| `just limpiar` | Elimina generaciones de más de 30 días y optimiza el almacén de Nix. |
+| `just volver` | Vuelve a la generación anterior del sistema sin revertir el repositorio. |
+| `just limpiar` | Libera espacio sin eliminar las generaciones guardadas. |
 
 ## 7. Si algo deja de funcionar
 
@@ -215,7 +218,7 @@ Cada vez que aplicas una configuración, NixOS guarda una versión del sistema l
 Para probar un cambio sin convertirlo en la configuración predeterminada del próximo arranque:
 
 ```sh
-sudo nixos-rebuild test --flake .#veskalia
+just temporal
 ```
 
 Esto sí activa los cambios en la sesión actual. Si algo deja de funcionar, puedes volver a arrancar con la configuración anterior.
@@ -226,9 +229,11 @@ Si ya aplicaste los cambios con `just switch`, puedes volver a la generación an
 just volver
 ```
 
+`just volver` no revierte `flake.lock` ni los archivos del repositorio. Si quieres mantener los cambios revertidos al reconstruir de nuevo, también debes recuperar la configuración anterior en Git.
+
 Si NixOS no arranca, elige una generación anterior desde el menú de arranque.
 
-Korunix elimina automáticamente cada semana las generaciones de más de 30 días. Una vez eliminadas, ya no puedes seleccionarlas desde ese menú.
+`just limpiar` solo elimina archivos del almacén que ya no estén en uso ni formen parte de una generación guardada. Korunix elimina automáticamente cada semana las generaciones de más de 30 días. Una vez eliminadas, ya no puedes seleccionarlas desde ese menú.
 
 Las generaciones no recuperan documentos, partidas, contraseñas ni archivos personales. Tampoco revierten cambios de BIOS.
 

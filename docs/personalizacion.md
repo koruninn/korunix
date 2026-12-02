@@ -127,7 +127,7 @@ Para actualizar únicamente un proyecto, utiliza su nombre en `inputs`. Por ejem
 nix flake update figma-linux-next
 ```
 
-Después comprueba y aplica la configuración. Si la dirección del input incluye un commit concreto, como ocurre con Luciole, actualizar el lock no cambia ese commit. Tendrás que modificar la dirección si quieres pasar a otra revisión.
+Después comprueba y aplica la configuración con `just revisar` y `just switch`. Para actualizar todas las dependencias y aplicar el sistema en un solo paso, usa `just actualizar`. Si la dirección del input incluye un commit concreto, como ocurre con Luciole, actualizar el lock no cambia ese commit. Tendrás que modificar la dirección si quieres pasar a otra revisión.
 
 Para quitar un programa instalado mediante un flake, elimina su paquete o módulo de la configuración. Si ya no se utiliza ese input en ningún otro archivo, elimínalo también de `flake.nix` y ejecuta `nix flake lock` antes de reconstruir.
 
