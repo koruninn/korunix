@@ -31,6 +31,8 @@
     runtimeInputs = [preparar pkgs.python3 pkgs.zip pkgs.procps pkgs.bash pkgs.coreutils];
     text = ''
       korunix-noctalia-templates || echo "Korunix: no se pudo preparar la caché de plantillas" >&2
+      # Buscar también las aplicaciones Flatpak instaladas por el usuario y el sistema.
+      export XDG_DATA_DIRS="''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:''${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/exports/share:/var/lib/flatpak/exports/share"
       exec ${lib.getExe config.programs.noctalia.package} "$@"
     '';
   };
