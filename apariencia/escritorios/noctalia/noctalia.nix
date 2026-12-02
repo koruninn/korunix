@@ -93,6 +93,22 @@ in lib.mkIf (equipo.habilitarUmbriel or false) {
       # La versión de Umbriel aún no admite colors.title_bar.
       postPatch = (old.postPatch or "") + ''
         sed -i '/^\[colors\.title_bar\]$/,/^\[/ { /^\[colors\.title_bar\]$/d; /^\[/!d; }' assets/templates/umbriel/umbriel.toml
+        # Umbriel todavía recibe las acciones de ventana mediante msg.
+        runtime=src/compositors/umbriel/umbriel_runtime.cpp
+        if [ -f "$runtime" ] && grep -Fq 'fields["cmd"] = "action";' "$runtime"; then
+          substituteInPlace "$runtime" \
+            --replace-fail 'return send(fields).has_value();' \
+              'if (send(fields).has_value()) {
+                return true;
+              }
+              if (action == "window-focus" || action == "window-focus-warp") {
+                const auto window = fields.find("window");
+                if (window != fields.end() && window->is_string()) {
+                  return send({{"cmd", "msg"}, {"arg", std::string(action) + ":" + window->get<std::string>()}}).has_value();
+                }
+              }
+              return false;'
+        fi
       '';
     });
   };
