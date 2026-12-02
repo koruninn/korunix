@@ -1,6 +1,6 @@
-{inputs, ...}: {
+{inputs, canal, ...}: {
   imports = [
-    inputs.aagl.nixosModules.default
+    (if canal == "stable" then inputs.aagl-stable.nixosModules.default else inputs.aagl.nixosModules.default)
   ];
 
   programs.anime-game-launcher.enable = true; # Genshin Impact.

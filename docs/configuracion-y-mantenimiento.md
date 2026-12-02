@@ -87,7 +87,7 @@ No basta con cambiar el nombre en un solo archivo. Hay servicios y rutas que uti
 
 | Ajuste | Qué cambia |
 | --- | --- |
-| `canal` | `stable` para la rama estable de NixOS o `unstable` para la que recibe paquetes más recientes. |
+| `canal` | `stable` para NixOS 26.05 o `unstable` para la rama que recibe paquetes más recientes. AAGL utiliza la rama correspondiente. |
 | `arquitectura` | El tipo de procesador. La Ally usa `x86_64-linux`. |
 | `habilitarUmbriel` | Activa o desactiva Umbriel. |
 | `sesionPredeterminada` | El escritorio o sesión seleccionado al iniciar. |

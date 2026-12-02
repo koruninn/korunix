@@ -32,8 +32,10 @@
     };
 
     # Lanzadores de juegos de HoYoverse.
-    aagl.url = "github:ezKEa/aagl-gtk-on-nix";
+    aagl.url = "github:ezKEa/aagl-gtk-on-nix/main";
     aagl.inputs.nixpkgs.follows = "nixpkgs";
+    aagl-stable.url = "github:ezKEa/aagl-gtk-on-nix/release-26.05";
+    aagl-stable.inputs.nixpkgs.follows = "nixpkgs-stable";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak?ref=latest";
 
