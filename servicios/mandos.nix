@@ -1,4 +1,4 @@
-{equipo, pkgs, ...}: {
+{config, equipo, lib, pkgs, ...}: {
   # HHD controla los mandos y el consumo de energía.
   services.inputplumber.enable = false;
   services.power-profiles-daemon.enable = pkgs.lib.mkForce false;
@@ -11,6 +11,10 @@
       loadAcpiCallModule = true;
     };
   };
+
+  # Usar la interfaz de HHD instalada por NixOS también dentro de Gamescope.
+  systemd.services.handheld-daemon.environment.HHD_OVERLAY =
+    lib.getExe config.services.handheld-daemon.ui.package;
 
   # Dejar la suspensión en manos del sistema, sin cambiar los demás ajustes de HHD.
   systemd.services.handheld-daemon.preStart = ''
