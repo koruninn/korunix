@@ -41,7 +41,7 @@ def generar():
     for archivo in (esp / "loader/entries").glob("nixos-*.conf"):
         campos = leer_campos(archivo)
         version = campos.get("version", [""])[0]
-        gen = re.match(r"Generation (\d+)", version)
+        gen = re.match(r"^(?:Generation )?(\d+)(?:\s|$)", version)
         linux = campos.get("linux", [])
         initrd = campos.get("initrd", [])
         opciones = campos.get("options", [])
@@ -59,7 +59,8 @@ def generar():
         entradas.append((int(gen[1]), archivo.name, nombre, linux[0], initrd[0], opciones[0]))
 
     if not entradas:
-        raise SystemExit("No se encontraron generaciones compatibles; se conserva systemd-boot.")
+        print("No se encontraron generaciones compatibles; se usará systemd-boot.", file=sys.stderr)
+        return False
 
     loader = leer_campos(esp / "loader/loader.conf")
     preferida = loader.get("preferred", loader.get("default", ["nixos-*"]))[0]
@@ -103,6 +104,7 @@ def generar():
         os.fsync(salida.fileno())
     temporal.replace(ruta / "refind.conf")
     print(f"rEFInd: {len(entradas)} generaciones disponibles.")
+    return True
 
 
 def estado():
@@ -158,6 +160,7 @@ if __name__ == "__main__":
     if modo not in ("activar", "desactivar"):
         raise SystemExit("Modo de arranque no válido.")
     comprobar_esp(modo == "activar")
-    if modo == "activar":
-        generar()
-    cambiar(modo)
+    if modo == "activar" and not generar():
+        cambiar("desactivar")
+    else:
+        cambiar(modo)
