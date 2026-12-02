@@ -16,8 +16,10 @@ probar:
 formatear:
 	nix fmt .
 
+# Actualizar y aplicar los cambios.
 actualizar:
 	nix flake update
+	sudo nixos-rebuild switch --flake ".#veskalia"
 
 volver:
 	sudo nixos-rebuild switch --rollback

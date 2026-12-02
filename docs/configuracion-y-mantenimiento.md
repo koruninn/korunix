@@ -180,15 +180,15 @@ Si Git avisa de que tus cambios locales serían sobrescritos, guárdalos antes d
 
 ### Actualizar los programas
 
-Las versiones de Nixpkgs y los demás proyectos se guardan en `flake.lock`. Para actualizar las dependencias:
+Las versiones de Nixpkgs y los demás proyectos se guardan en `flake.lock`. Para actualizar los programas y aplicar los cambios:
 
 ```sh
 just actualizar
 ```
 
-Este comando ejecuta `nix flake update`. Revisa los cambios en `flake.lock` y comprueba que el sistema se construye antes de activarlo.
+Este comando actualiza `flake.lock`, construye el sistema y activa la nueva configuración. Si la actualización o la compilación falla, no se activa una nueva generación.
 
-Si solo quieres actualizar Nixpkgs de la rama unstable:
+Si solo quieres actualizar las versiones de Nixpkgs de la rama unstable sin aplicarlas todavía:
 
 ```sh
 nix flake update nixpkgs
@@ -203,7 +203,7 @@ Just es una herramienta que permite guardar comandos largos bajo nombres cortos.
 | `just revisar` | Comprueba que Nix puede leer y evaluar la configuración. |
 | `just probar` | Construye el sistema sin activarlo. |
 | `just switch` | Construye y activa la configuración. |
-| `just actualizar` | Actualiza las versiones de las dependencias. |
+| `just actualizar` | Actualiza las dependencias, construye y activa el sistema. |
 | `just formatear` | Ordena el formato de los archivos Nix. |
 | `just volver` | Vuelve a la generación anterior del sistema. |
 | `just limpiar` | Elimina generaciones de más de 30 días y optimiza el almacén de Nix. |
