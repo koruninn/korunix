@@ -67,7 +67,7 @@ def generar():
                                 or fnmatch.fnmatch(e[1].removesuffix(".conf"), preferida),
                                 e[0]), reverse=True)
     lineas = [
-        "include themes/rEFInd-minimal-rog/theme.conf",
+        "include themes/refind-snow/theme.conf",
         "resolution 1920 1080",
         "timeout 5",
         "scanfor manual",
@@ -81,7 +81,7 @@ def generar():
     for _, _, nombre, linux, initrd, opciones in entradas:
         lineas.extend([
             f'menuentry "{nombre}" {{',
-            "    icon /EFI/refind/themes/rEFInd-minimal-rog/icons/os_nixos.png",
+            "    icon /EFI/refind/themes/refind-snow/icons/os_nixos.png",
             "    graphics on",
             f"    loader {linux}",
             f"    initrd {initrd}",
@@ -91,7 +91,7 @@ def generar():
         ])
     lineas.extend([
         'menuentry "systemd-boot (respaldo)" {',
-        "    icon /EFI/refind/themes/rEFInd-minimal-rog/icons/os_linux.png",
+        "    icon /EFI/refind/themes/refind-snow/icons/os_linux.png",
         "    loader /EFI/systemd/systemd-bootx64.efi",
         "}",
         "",

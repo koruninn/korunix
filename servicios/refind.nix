@@ -6,11 +6,11 @@
   ...
 }: let
   tema = builtins.fetchGit {
-    url = "https://github.com/Paradox-AT/rEFInd-minimal-rog.git";
-    rev = "4aed12ad9964341ccba2a3822a8bacee72d1d6bb";
+    url = "https://github.com/itsrdb/refind-snow.git";
+    rev = "ba11857ae1b064c1b90ca2ded8cef4dde0b2fa00";
   };
   ruta = "EFI/refind";
-  rutaTema = "${ruta}/themes/rEFInd-minimal-rog";
+  rutaTema = "${ruta}/themes/refind-snow";
   # Usar el binario oficial para evitar el fallo de la compilación con GNU-EFI 4.
   archivoRefind = pkgs.fetchurl {
     url = "mirror://sourceforge/project/refind/0.14.2/refind-bin-gnuefi-0.14.2.zip";
@@ -34,7 +34,13 @@ in lib.mkIf config.boot.loader.systemd-boot.enable {
   boot.loader.systemd-boot = {
     extraFiles = lib.optionalAttrs habilitado (iconos // {
       "${ruta}/refind_x64.efi" = refind;
-      "${rutaTema}/theme.conf" = "${tema}/theme.conf";
+      # Mantener visibles los nombres de las generaciones y las flechas.
+      "${rutaTema}/theme.conf" = pkgs.writeText "refind-snow.conf" (
+        builtins.replaceStrings ["hideui singleuser,hints,arrows,label,badges"] ["hideui badges"]
+        (builtins.readFile "${tema}/theme.conf")
+      );
+      "${rutaTema}/selection_big.png" = "${tema}/selection_big.png";
+      "${rutaTema}/selection_small.png" = "${tema}/selection_small.png";
       "${rutaTema}/background.png" = "${tema}/background.png";
       "${rutaTema}/icons/os_nixos.png" = "${pkgs.nixos-icons}/share/icons/hicolor/256x256/apps/nix-snowflake-white.png";
     } // lib.optionalAttrs (equipo.refindMando or false) {
