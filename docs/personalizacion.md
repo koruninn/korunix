@@ -114,8 +114,8 @@ Después de añadir un input y los archivos necesarios, ejecuta estos comandos d
 
 ```sh
 nix flake lock
-just revisar
-just probar
+nix flake check --no-build
+nix build .#nixosConfigurations.veskalia.config.system.build.toplevel --no-link
 just switch
 ```
 
@@ -127,7 +127,7 @@ Para actualizar únicamente un proyecto, utiliza su nombre en `inputs`. Por ejem
 nix flake update figma-linux-next
 ```
 
-Después comprueba y aplica la configuración con `just revisar` y `just switch`. Para actualizar todas las dependencias y aplicar el sistema en un solo paso, usa `just actualizar`. Si la dirección del input incluye un commit concreto, como ocurre con Luciole, actualizar el lock no cambia ese commit. Tendrás que modificar la dirección si quieres pasar a otra revisión.
+Después comprueba la configuración con `nix flake check --no-build` y aplícala con `just switch`. Para actualizar todas las dependencias y aplicar el sistema en un solo paso, usa `just actualizar`. Si la dirección del input incluye un commit concreto, como ocurre con Luciole, actualizar el lock no cambia ese commit. Tendrás que modificar la dirección si quieres pasar a otra revisión.
 
 Para quitar un programa instalado mediante un flake, elimina su paquete o módulo de la configuración. Si ya no se utiliza ese input en ningún otro archivo, elimínalo también de `flake.nix` y ejecuta `nix flake lock` antes de reconstruir.
 
@@ -434,12 +434,12 @@ Desde la carpeta del repositorio, ejecuta estos comandos uno por uno:
 
 ```sh
 cd ~/.korunix
-just revisar
-just probar
+nix flake check --no-build
+nix build .#nixosConfigurations.veskalia.config.system.build.toplevel --no-link
 just switch
 ```
 
-El primero te lleva al repositorio. `just revisar` comprueba la configuración, `just probar` construye el sistema sin activarlo y `just switch` lo aplica. Si uno falla, no continúes hasta corregir el error.
+El primero te lleva al repositorio. `nix flake check` comprueba la configuración, `nix build` construye el sistema sin activarlo y `just switch` lo aplica. Si uno falla, no continúes hasta corregir el error.
 
 Los archivos nuevos deben añadirse a Git antes de hacer estas comprobaciones. No es necesario hacer un commit para probar los cambios.
 

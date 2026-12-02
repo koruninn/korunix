@@ -194,7 +194,7 @@ Después, ejecuta `just switch` cuando quieras aplicar esas versiones. Guarda `f
 
 ## 6. Comandos rápidos
 
-Just es una herramienta que permite guardar comandos largos bajo nombres cortos. Korunix la instala junto con el sistema. Los comandos están definidos en el [justfile](../justfile) y se ejecutan desde la carpeta del repositorio. Escribe `just` para verlos. Las recetas de comprobación y reconstrucción usan las versiones de `flake.lock`; si añades una dependencia nueva, ejecuta `nix flake lock` antes.
+Just es una herramienta que permite guardar comandos largos bajo nombres cortos. Korunix la instala junto con el sistema. Los comandos están definidos en el [justfile](../justfile) y se ejecutan desde la carpeta del repositorio. Escribe `just` para verlos. Las recetas de reconstrucción usan las versiones de `flake.lock`; si añades una dependencia nueva, ejecuta `nix flake lock` antes.
 
 | Comando | Qué hace |
 | --- | --- |
@@ -203,13 +203,8 @@ Just es una herramienta que permite guardar comandos largos bajo nombres cortos.
 | `just sincronizar` | Descarga los cambios de Git y los aplica. |
 | `just actualizar` | Actualiza las dependencias, aplica NixOS y actualiza Flatpak del sistema. |
 | `just arranque` | Prepara la configuración para el próximo reinicio sin activarla todavía. |
-| `just revisar` | Muestra los cambios locales y comprueba la configuración. |
-| `just probar` | Construye el sistema sin activarlo. |
-| `just temporal` | Activa los cambios solo en la sesión actual. |
-| `just estado` | Muestra el sistema en uso, las generaciones de arranque y los cambios locales. |
-| `just formatear` | Ordena el formato de los archivos Nix. |
 | `just volver` | Vuelve a la generación anterior del sistema sin revertir el repositorio. |
-| `just limpiar` | Libera espacio sin eliminar las generaciones guardadas. |
+| `just limpiar` | Conserva solo la última generación, actualiza el menú de arranque y libera espacio. |
 
 ## 7. Si algo deja de funcionar
 
@@ -218,7 +213,7 @@ Cada vez que aplicas una configuración, NixOS guarda una versión del sistema l
 Para probar un cambio sin convertirlo en la configuración predeterminada del próximo arranque:
 
 ```sh
-just temporal
+sudo nixos-rebuild test --flake .#veskalia --no-update-lock-file
 ```
 
 Esto sí activa los cambios en la sesión actual. Si algo deja de funcionar, puedes volver a arrancar con la configuración anterior.
@@ -233,7 +228,7 @@ just volver
 
 Si NixOS no arranca, elige una generación anterior desde el menú de arranque.
 
-`just limpiar` solo elimina archivos del almacén que ya no estén en uso ni formen parte de una generación guardada. Korunix elimina automáticamente cada semana las generaciones de más de 30 días. Una vez eliminadas, ya no puedes seleccionarlas desde ese menú.
+`just limpiar` elimina todas las generaciones de NixOS salvo la última, actualiza el menú de arranque y libera el espacio que ya no se utiliza. Para evitar borrar una generación de recuperación antes de comprobar la nueva, primero debes haber arrancado con la última generación. Después de limpiar, `just volver` no podrá recuperar una generación anterior hasta que se cree otra. Korunix sigue limpiando automáticamente cada semana las generaciones de más de 30 días.
 
 Las generaciones no recuperan documentos, partidas, contraseñas ni archivos personales. Tampoco revierten cambios de BIOS.
 

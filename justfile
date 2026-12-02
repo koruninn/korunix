@@ -23,42 +23,30 @@ arranque:
 	sudo nixos-rebuild boot --flake ".#veskalia" --no-update-lock-file
 	@echo "La nueva configuración se usará al reiniciar."
 
-# Mostrar los cambios locales y comprobar la configuración sin activarla.
-revisar:
-	git status --short
-	nix flake check --no-build --no-update-lock-file
-	nix eval --raw ".#nixosConfigurations.veskalia.config.system.build.toplevel.drvPath" --no-update-lock-file
-	@echo
-
-# Construir sin activar el sistema.
-probar:
-	nix build ".#nixosConfigurations.veskalia.config.system.build.toplevel" --no-link --no-update-lock-file
-
-# Activar temporalmente sin cambiar el próximo arranque.
-temporal:
-	sudo nixos-rebuild test --flake ".#veskalia" --no-update-lock-file
-
-# Mostrar la configuración en uso, la del arranque y los cambios locales.
-estado:
-	@nixos-version
-	@echo "Sistema en uso:"
-	@readlink -f /run/current-system
-	@echo "Sistema con el que arrancó:"
-	@readlink -f /run/booted-system
-	@echo "Generación seleccionada:"
-	@readlink /nix/var/nix/profiles/system
-	@readlink -f /nix/var/nix/profiles/system
-	@git status --short --branch
-
-# Dar formato a los archivos Nix.
-formatear:
-	nix fmt . --no-update-lock-file
-
 # Volver a la generación anterior sin cambiar los archivos del repositorio.
 volver:
 	sudo nixos-rebuild switch --rollback
 	@echo "La configuración del repositorio no se ha revertido."
 
-# Liberar espacio sin eliminar las generaciones guardadas.
+# Conservar solo la última generación y liberar espacio.
 limpiar:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	perfil=/nix/var/nix/profiles/system
+	ultima=0
+	for enlace in "$perfil"-*-link; do
+	  nombre=${enlace##*/}
+	  if [[ -L "$enlace" && "$nombre" =~ ^system-([0-9]+)-link$ ]]; then
+	    numero=${BASH_REMATCH[1]}
+	    if (( numero > ultima )); then ultima=$numero; fi
+	  fi
+	done
+	actual=$(readlink -f "$perfil")
+	if [[ "$ultima" == 0 || "$(basename "$(readlink "$perfil")")" != "system-$ultima-link" || "$actual" != "$(readlink -f /run/current-system)" || "$actual" != "$(readlink -f /run/booted-system)" ]]; then
+	  echo "Primero arranca con la última generación de NixOS. No se ha eliminado nada." >&2
+	  exit 1
+	fi
+	sudo nix-env --profile "$perfil" --delete-generations old
+	sudo "$perfil/bin/switch-to-configuration" boot
 	sudo nix-collect-garbage
+	echo "Se conserva la generación $ultima."
