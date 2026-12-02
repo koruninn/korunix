@@ -93,6 +93,11 @@ in lib.mkIf (equipo.habilitarUmbriel or false) {
       # La versión de Umbriel aún no admite colors.title_bar.
       postPatch = (old.postPatch or "") + ''
         sed -i '/^\[colors\.title_bar\]$/,/^\[/ { /^\[colors\.title_bar\]$/d; /^\[/!d; }' assets/templates/umbriel/umbriel.toml
+        # EmuDeck escribe sus lanzadores con sangría.
+        substituteInPlace src/system/desktop_entry.cpp \
+          --replace-fail '      // Strip trailing whitespace/carriage return' \
+            '      line.erase(0, line.find_first_not_of(" \t"));
+      // Strip trailing whitespace/carriage return'
         # Umbriel todavía recibe las acciones de ventana mediante msg.
         runtime=src/compositors/umbriel/umbriel_runtime.cpp
         if [ -f "$runtime" ] && grep -Fq 'fields["cmd"] = "action";' "$runtime"; then
