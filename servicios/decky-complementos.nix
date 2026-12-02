@@ -6,7 +6,6 @@
     { carpeta = "decky-speed-test"; nombre = "Speed Test"; autor = "Chris Garson"; version = "1.0.2"; }
     { carpeta = "decky-steamgriddb"; nombre = "SteamGridDB"; autor = "SteamGridDB"; version = "1.8.1"; }
     { carpeta = "free-loader"; nombre = "Free Loader"; autor = "jwhitlow45"; version = "1.6.0"; }
-    { carpeta = "HueSync"; nombre = "HueSync"; autor = "honjow"; version = "3.8.0"; }
     { carpeta = "isthereanydeal-for-deck"; nombre = "IsThereAnyDeal for Deck"; autor = "JtdeGraaf"; version = "1.1.1"; }
     { carpeta = "SDH-AnimationChanger"; nombre = "Animation Changer"; autor = "Justin Marentette"; version = "1.3.2"; }
     { carpeta = "SDH-CssLoader"; nombre = "CSS Loader"; autor = "DeckThemes"; version = "2.1.3"; }
