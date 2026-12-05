@@ -106,7 +106,7 @@ in lib.mkIf (equipo.habilitarUmbriel or false) {
               'if (send(fields).has_value()) {
                 return true;
               }
-              if (action == "window-focus" || action == "window-focus-warp") {
+              if (action == "window-focus" || action == "window-focus-warp" || action == "window-close") {
                 const auto window = fields.find("window");
                 if (window != fields.end() && window->is_string()) {
                   return send({{"cmd", "msg"}, {"arg", std::string(action) + ":" + window->get<std::string>()}}).has_value();
