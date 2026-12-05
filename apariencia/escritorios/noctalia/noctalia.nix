@@ -87,32 +87,9 @@
     '';
   };
 in lib.mkIf (equipo.habilitarUmbriel or false) {
-  # Reutilizar las compilaciones de Noctalia sin cambiar los demás paquetes.
-  programs.ccache.enable = true;
-  nix.settings.extra-sandbox-paths = [config.programs.ccache.cacheDir];
-  nixpkgs.overlays = [
-    (final: prev: {
-      ccacheWrapper = prev.ccacheWrapper.override {
-        extraConfig = ''
-          export CCACHE_DIR="${config.programs.ccache.cacheDir}"
-          export CCACHE_COMPRESS=1
-          export CCACHE_UMASK=007
-          export CCACHE_MAXSIZE=5G
-          export CCACHE_SLOPPINESS=random_seed
-          # La primera reconstrucción aún puede usar el daemon anterior.
-          if [ ! -w "$CCACHE_DIR" ]; then
-            export CCACHE_DISABLE=1
-          fi
-        '';
-      };
-    })
-  ];
-
   programs.noctalia = {
     enable = true;
-    package = (inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
-      stdenv = pkgs.ccacheStdenv;
-    }).overrideAttrs (old: {
+    package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
       # La versión de Umbriel aún no admite colors.title_bar.
       postPatch = (old.postPatch or "") + ''
         sed -i '/^\[colors\.title_bar\]$/,/^\[/ { /^\[colors\.title_bar\]$/d; /^\[/!d; }' assets/templates/umbriel/umbriel.toml
