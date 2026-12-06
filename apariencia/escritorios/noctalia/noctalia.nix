@@ -65,6 +65,7 @@
             printf '%s\n' "$line"
           fi
         done < "$settings_file" > "$tmp_file"
+        python3 ${./limpiar-widgets.py} "$tmp_file"
         install -m 0644 -o "$owner" -g "$group" "$tmp_file" "$settings_file"
         rm -f "$tmp_file"
       fi

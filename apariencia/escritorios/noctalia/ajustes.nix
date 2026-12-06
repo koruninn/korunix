@@ -26,7 +26,6 @@
     show_location = true;
     launch_apps_as_systemd_services = false;
     screen_time_enabled = true;
-    app_icon_colorize = false;
     app_icon_color = "on_surface";
     clipboard_enabled = true;
     clipboard_history_max_entries = 100;
@@ -121,7 +120,6 @@
       layer = "top";
       thickness = 34;
       background_opacity = 0.35;
-      border = "outline";
       border_width = 0.0;
       shadow = true;
       contact_shadow = true;
@@ -137,10 +135,9 @@
       padding = 14;
       widget_spacing = 12;
       scale = 0.9;
-      font_weight = "regular";
+      font_weight = 400;
       font_family = "";
       capsule = false;
-      capsule_fill = "surface_variant";
       capsule_thickness = 0.76;
       capsule_radius = 8.0;
       capsule_opacity = 1.0;
