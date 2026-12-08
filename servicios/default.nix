@@ -11,6 +11,7 @@
     ./microfono.nix
     ./mprisence.nix
     ./redes.nix
+    ./iphone.nix
   ];
 
   services.fprintd.enable = false;
