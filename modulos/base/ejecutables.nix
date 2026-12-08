@@ -3,6 +3,7 @@
   extras = p: with p; [
     libglvnd
     libxkbcommon
+    wayland
     libdecor
     alsa-lib
     pipewire
@@ -24,6 +25,8 @@
       echo "Korunix: el AppImage debe tener permiso de ejecución: $imagen" >&2
       exit 1
     fi
+    # Priorizar la biblioteca Wayland del sistema frente a copias antiguas del AppImage.
+    export LD_PRELOAD="${pkgs.wayland}/lib/libwayland-client.so.0''${LD_PRELOAD:+:$LD_PRELOAD}"
     exec ${lib.getExe appimage} "$imagen" "$@"
   '';
   escritorio = pkgs.makeDesktopItem {
