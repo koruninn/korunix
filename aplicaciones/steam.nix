@@ -1,20 +1,19 @@
 {
   config,
   equipo,
-  inputs,
   lib,
   pkgs,
   ...
 }: let
   usuario = config.users.users.koru;
 in {
-  # Usar Steam oficial salvo que se active Millennium.
-  nixpkgs.overlays = lib.optional (equipo.steamConMillennium or true)
-    inputs.millennium.overlays.default;
-
+  # Usar la versión de Nixpkgs cuando se active Millennium.
   programs.steam = {
     enable = true;
-    package = if (equipo.steamConMillennium or true) then pkgs.millennium-steam else pkgs.steam;
+    package =
+      if (equipo.steamConMillennium or true)
+      then pkgs.steamWithMillennium
+      else pkgs.steam;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
   };

@@ -41,7 +41,6 @@
 
     figma-linux-next.url = "github:arximus88/figma-linux-next";
 
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
   };
 
   outputs = {
