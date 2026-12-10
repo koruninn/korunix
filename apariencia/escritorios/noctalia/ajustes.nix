@@ -91,6 +91,10 @@
     custom_schedule = false;
   };
 
+  weather = {
+    enabled = false;
+  };
+
   control_center = {
     sidebar = "full";
     sidebar_section = "full";
@@ -141,7 +145,7 @@
       capsule_thickness = 0.76;
       capsule_radius = 8.0;
       capsule_opacity = 1.0;
-      start = ["overview_button" "workspaces" "weather" "fecha" "clock" "cat" "temperatura" "wallpaper"];
+      start = ["overview_button" "workspaces" "fecha" "clock" "cat" "temperatura" "wallpaper"];
       center = ["bongo_cat" "media" "audio_visualizer"];
       end = [
         "tray"
@@ -175,11 +179,6 @@
     fecha = {
       type = "clock";
       format = "{:%a, %d de %b}";
-    };
-    weather = {
-      type = "weather";
-      max_length = 250;
-      anchor = true;
     };
     media = {
       type = "media";

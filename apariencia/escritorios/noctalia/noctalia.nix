@@ -37,6 +37,7 @@
             "[accessibility]"|\
             "[shell]"|"[shell."*|\
             "[location]"|"[location."*|\
+            "[weather]"|\
             "[control_center]"|"[control_center."*|"[[control_center."*|\
             "[bar]"|"[bar."*|"[[bar."*|\
             "[dock]"|"[dock."*|\
