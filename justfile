@@ -13,7 +13,28 @@ sincronizar:
 
 # Actualizar los programas y aplicar los cambios.
 actualizar:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	respaldo="$(mktemp)"
+	cp -p flake.lock "$respaldo"
+	restaurar_lock() {
+	  estado=$?
+	  trap - EXIT
+	  if (( estado != 0 )); then
+	    if cp -p -- "$respaldo" flake.lock; then
+	      echo "La actualización falló; se restauró flake.lock." >&2
+	    else
+	      echo "No se pudo restaurar flake.lock desde $respaldo." >&2
+	      estado=1
+	    fi
+	  fi
+	  rm -f -- "$respaldo"
+	  exit "$estado"
+	}
+	trap restaurar_lock EXIT
 	nix flake update
+	trap - EXIT
+	rm -f -- "$respaldo"
 	just switch
 	@echo "NixOS actualizado. Actualizando Flatpak..."
 	sudo flatpak update --system --noninteractive
