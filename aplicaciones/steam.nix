@@ -1,19 +1,14 @@
 {
   config,
-  equipo,
   lib,
   pkgs,
   ...
 }: let
   usuario = config.users.users.koru;
 in {
-  # Usar la versión de Nixpkgs cuando se active Millennium.
   programs.steam = {
     enable = true;
-    package =
-      if (equipo.steamConMillennium or true)
-      then pkgs.steamWithMillennium
-      else pkgs.steam;
+    package = pkgs.steam;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
   };

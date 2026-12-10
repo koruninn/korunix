@@ -94,7 +94,6 @@ No basta con cambiar el nombre en un solo archivo. Hay servicios y rutas que uti
 | `inicioAutomaticoSteam` | Inicia Steam automáticamente si está activado. Se mantiene desactivado. |
 | `refind` | Utiliza rEFInd con Snow como menú de arranque. Si está desactivado, se conserva systemd-boot. |
 | `refindMando` | Permite utilizar el mando integrado de la Ally en rEFInd. |
-| `steamConMillennium` | Activa la integración de Millennium con Steam. |
 | `navegadorPredeterminado` | El navegador que se abre por defecto. |
 | `pantalla` | Nombre de la pantalla, resolución, frecuencia y escala. |
 | `gamescopeForzarComposicion` | Permite usar la luz nocturna en el modo consola. |

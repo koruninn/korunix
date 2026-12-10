@@ -6,8 +6,6 @@
   refind = true;
   refindMando = true;
 
-  steamConMillennium = false;
-
   # Steam queda seleccionado, pero podemos elegir Umbriel o GNOME.
   sesionPredeterminada = "steam";
   inicioAutomaticoSteam = false;
