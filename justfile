@@ -36,7 +36,7 @@ actualizar:
 	trap - EXIT
 	rm -f -- "$respaldo"
 	just switch
-	@echo "NixOS actualizado. Actualizando Flatpak..."
+	echo "NixOS actualizado. Actualizando Flatpak..."
 	sudo flatpak update --system --noninteractive
 
 # Preparar el próximo arranque sin cerrar la sesión actual.
