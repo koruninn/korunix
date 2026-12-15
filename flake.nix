@@ -16,9 +16,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Luciole necesita una versión de Glycin más reciente.
-    luciole.url = "github:noctalia-dev/luciole/7afafc2ee86be3786955ab006a4b0da79ab219d5";
-
     umbriel = { url = "github:noctalia-dev/umbriel/e65cc65ecec383528715d4bb50747b9f46199ab7"; };
     umbriel-src = {
       url = "github:noctalia-dev/umbriel";

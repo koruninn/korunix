@@ -93,7 +93,7 @@
       "Ctrl+Alt+T" = "spawn:ptyxis";
       "Mod+Return" = "spawn:ptyxis";
       "Mod+D" = "spawn:noctalia msg panel-toggle launcher";
-      "Mod+E" = "spawn:luciole";
+      "Mod+E" = "spawn:nautilus";
       "Mod+B" = "spawn:firefox";
 
       # Ventanas y vista general.

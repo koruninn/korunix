@@ -376,12 +376,6 @@
         hook_async = false;
         index = 1;
       };
-      # Plantilla de Luciole (Noctalia, MIT).
-      user.korunix-luciole = {
-        input_path = "${./plantillas/luciole/colors.toml}";
-        output_path = "$XDG_CONFIG_HOME/luciole/colors.toml";
-        index = 2;
-      };
       enable_community_templates = true;
       community_ids = ["pywalfox" "blender" "darktable" "discord" "gimp" "heroiclauncher" "inkscape" "libreoffice" "obs" "obsidian" "prismlauncher" "steam" "vscode"];
     };

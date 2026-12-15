@@ -54,7 +54,6 @@ in {
     inputs.umbriel.nixosModules.default
     ../apariencia/escritorios/noctalia/umbriel.nix
     ../apariencia/escritorios/noctalia/noctalia.nix
-    ../apariencia/escritorios/noctalia/luciole.nix
     ../apariencia/escritorios/noctalia/plantillas.nix
     ../apariencia/escritorios/noctalia/fondos-dia-noche.nix
     ../apariencia/escritorios/noctalia/qt.nix
@@ -63,6 +62,10 @@ in {
 
   config = lib.mkIf (equipo.habilitarUmbriel or false) {
     programs.noctalia.systemd.enable = false;
+
+    # GTK 4.20 delega las teclas muertas al protocolo Wayland de métodos de entrada.
+    # El fallback simple restaura Compose en las aplicaciones iniciadas por Umbriel.
+    systemd.user.services.umbriel.serviceConfig.Environment = "GTK_IM_MODULE=simple";
 
     # Recuperar las cuentas en línea al volver a GNOME.
     systemd.user.services.umbriel.serviceConfig.ExecStopPost = [
