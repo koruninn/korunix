@@ -66,9 +66,9 @@ in {
       enable = true;
       # Permitir la luz nocturna en el modo consola.
       args = ["--xwayland-count" "2"] ++ lib.optional (equipo.gamescopeForzarComposicion or true) "--force-composition";
-      # No usar -steamdeck ni -steamos3: fuerzan la identidad SteamOS y reactivan
-      # la rama steamdeck_stable. -gamepadui conserva la interfaz Big Picture.
-      steamArgs = ["-gamepadui" "-steampal" "-pipewire-dmabuf"];
+      # -steamos3 es necesario para que "Cambiar a escritorio" invoque
+      # steamos-session-select. Se omite -steamdeck para no entrar en steamdeck_stable.
+      steamArgs = ["-gamepadui" "-steamos3" "-steampal" "-pipewire-dmabuf"];
       env = {
         KORUNIX_STEAM_SESSION = "1";
         STEAM_GAMESCOPE_COLOR_MANAGED = "1";
