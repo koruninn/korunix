@@ -29,7 +29,7 @@ def leer(ruta):
 def solicitar(url):
     if urlsplit(url).scheme != "https":
         raise ValueError("Se requiere una dirección HTTPS")
-    req = urllib.request.Request(url, headers={"User-Agent": "Korunix", "X-Decky-Version": "3.3.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Korunix", "X-Decky-Version": "4.0.0"})
     respuesta = urllib.request.urlopen(req, timeout=25)
     if urlsplit(respuesta.geturl()).scheme != "https":
         respuesta.close()
