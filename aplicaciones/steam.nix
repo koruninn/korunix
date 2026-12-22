@@ -40,6 +40,14 @@ in {
     install -d -m 0755 -o "$owner" -g "$group" \
       "$steam_dir" "$home/.local/share"
 
+    # Salir de la rama SteamOS heredada. Solo se elimina esta selección exacta.
+    steam_beta="$steam_data/package/beta"
+    if [ -f "$steam_beta" ] && [ ! -L "$steam_beta" ] &&
+       [ "$(${pkgs.coreutils}/bin/cat "$steam_beta")" = "steamdeck_stable" ]; then
+      rm -- "$steam_beta"
+      echo "Korunix: se eliminó la selección obsoleta steamdeck_stable."
+    fi
+
     if [ -L "$steam_link" ]; then
       :
     elif [ -d "$steam_link" ]; then
