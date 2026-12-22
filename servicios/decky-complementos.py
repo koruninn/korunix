@@ -184,21 +184,27 @@ def recuperar_plugins():
     listas = {}
     for item in faltantes:
         try:
-            elegida = None
-            for url in (tienda, tienda_pruebas):
-                if url not in listas:
-                    try:
-                        listas[url] = datos(url)
-                    except (OSError, ValueError) as error:
-                        print(f"{url}: {error}", file=sys.stderr)
-                        listas[url] = []
-                for plugin in listas[url]:
-                    if plugin["name"] == item["nombre"] and plugin["author"] == item["autor"]:
-                        elegida = next((v for v in plugin["versions"] if v["name"] == item["version"]), None)
-                        if elegida:
-                            break
-                if elegida:
-                    break
+            # Algunos complementos se fijan a un lanzamiento de GitHub que aún
+            # no está publicado en la tienda estable. La descarga siempre se
+            # valida contra su SHA-256 declarado.
+            if item.get("artifact") and item.get("hash"):
+                elegida = {"hash": item["hash"], "artifact": item["artifact"]}
+            else:
+                elegida = None
+                for url in (tienda, tienda_pruebas):
+                    if url not in listas:
+                        try:
+                            listas[url] = datos(url)
+                        except (OSError, ValueError) as error:
+                            print(f"{url}: {error}", file=sys.stderr)
+                            listas[url] = []
+                    for plugin in listas[url]:
+                        if plugin["name"] == item["nombre"] and plugin["author"] == item["autor"]:
+                            elegida = next((v for v in plugin["versions"] if v["name"] == item["version"]), None)
+                            if elegida:
+                                break
+                    if elegida:
+                        break
             if not elegida:
                 raise ValueError("La versión declarada no está disponible en la tienda")
             instalar_plugin(item, elegida)
