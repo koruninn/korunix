@@ -8,7 +8,13 @@
 in {
   programs.steam = {
     enable = true;
-    package = pkgs.steam;
+    # Fija el cliente de 64 bits que corresponde al Steam actual.
+    # Evita que el launcher seleccione el cliente antiguo ubuntu12_32.
+    package = pkgs.steam.override {
+      extraEnv = {
+        STEAM_FORCE_CLIENT = "steamrt64";
+      };
+    };
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
   };
