@@ -12,13 +12,13 @@
 }:
 python3.pkgs.buildPythonPackage rec {
   pname = "decky-loader";
-  version = "3.3.1";
+  version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "SteamDeckHomebrew";
     repo = "decky-loader";
     rev = "v${version}";
-    hash = "sha256-Dm/O4ChRH3qKisJXdhiByTMOf4AfvBoEL8xroJ737tU=";
+    hash = "sha256-zsEwAj44ZZSJRuge2xCBYXE5By24YdNJBl2KBSU4UTA=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -26,7 +26,7 @@ python3.pkgs.buildPythonPackage rec {
     inherit pname version src;
     pnpm = pnpm_11;
     sourceRoot = "${src.name}/frontend";
-    hash = "sha256-8vD7fInV+x3REDdlMXhZle8fRtqptOdEc0rPRKH2zLg=";
+    hash = "sha256-MhO7iyLW//51vaGjMIJdqWJRn8FRp3g8ofFQYAsradk=";
   };
 
   pyproject = true;
@@ -89,6 +89,7 @@ python3.pkgs.buildPythonPackage rec {
 
   pythonRelaxDeps = [
     "aiohttp-cors"
+    "multidict"
     "packaging"
     "watchdog"
   ];
