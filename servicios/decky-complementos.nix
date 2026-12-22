@@ -6,6 +6,7 @@
     { carpeta = "decky-speed-test"; nombre = "Speed Test"; autor = "Chris Garson"; version = "1.0.2"; }
     { carpeta = "decky-steamgriddb"; nombre = "SteamGridDB"; autor = "SteamGridDB"; version = "1.8.1"; }
     { carpeta = "free-loader"; nombre = "Free Loader"; autor = "jwhitlow45"; version = "1.6.0"; }
+    { carpeta = "SDH-PlayTime"; nombre = "PlayTime"; autor = "ma3a, Kernel Panic, ynhhoJ"; version = "3.3.5"; artifact = "https://github.com/0u73r-h34v3n/SDH-PlayTime/releases/download/v3.3.5/SDH-PlayTime.zip"; hash = "c7a0e8cf6c06eec46d025ab669afd899168e8df0a8c682eb32dad5e048f492ec"; }
     { carpeta = "isthereanydeal-for-deck"; nombre = "IsThereAnyDeal for Deck"; autor = "JtdeGraaf"; version = "1.1.1"; }
     { carpeta = "SDH-AnimationChanger"; nombre = "Animation Changer"; autor = "Justin Marentette"; version = "1.3.2"; }
     { carpeta = "SDH-CssLoader"; nombre = "CSS Loader"; autor = "DeckThemes"; version = "2.1.3"; }
