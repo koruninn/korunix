@@ -26,10 +26,15 @@ in {
   services.printing.enable = true;
   nixpkgs.config.allowUnfree = true;
 
+  # Fuentes para aplicaciones Wine/Proton que buscan rutas X11 tradicionales.
+  fonts.fontDir.enable = true;
+
   fonts = {
     enableDefaultPackages = true;
     packages = with pkgs; [
       noto-fonts
+      # Variante estática para glifos CJK en launchers de HoYoverse bajo Wine.
+      noto-fonts-cjk-sans-static
     ];
   };
 
