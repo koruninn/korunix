@@ -22,7 +22,13 @@
     "sdhci_pci"
   ];
   boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-amd"];
+  # NTSync para primitivas de sincronización de Windows en Wine/Proton.
+  boot.kernelModules = ["kvm-amd" "ntsync"];
+
+  # Permitir NTSync al usuario de la sesión gráfica activa, sin abrirlo a todos.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="misc", KERNEL=="ntsync", MODE="0660", TAG+="uaccess"
+  '';
   boot.extraModulePackages = [];
 
   # OpenCL para DaVinci Resolve.
