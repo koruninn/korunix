@@ -12,6 +12,7 @@
     ./mprisence.nix
     ./redes.nix
     ./iphone.nix
+    ./waydroid.nix
   ];
 
   services.fprintd.enable = false;
