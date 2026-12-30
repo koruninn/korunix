@@ -69,8 +69,9 @@ in {
   ];
 
   # Reenvío de ubicación Android <-> GeoClue/ADB.
+  # android-tools ya está instalado en aplicaciones/paquetes.nix; ADB sobre
+  # TCP no necesita un daemon privilegiado del host.
   services.geoclue2.enable = true;
-  programs.adb.enable = true;
 
   # Grupos y reglas udev para cámaras USB/PTP y escáneres.
   programs.gphoto2.enable = true;
