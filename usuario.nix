@@ -3,6 +3,7 @@
   # Los servicios de CUPS, SANE, ADB y gphoto2 aportan además lp, scanner,
   # adbusers y camera, respectivamente.
   users.groups = {
+    adbusers = {};
     audio = {};
     dialout = {};
     input = {};
