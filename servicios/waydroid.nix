@@ -1,7 +1,7 @@
 {config, lib, pkgs, ...}: let
   usuario = config.users.users.koru;
   imagen = "lineage-a16-qpr2-gapps";
-  marcaImagen = "/var/lib/waydroid/.korunix-image";
+  marcaImagen = "/var/lib/korunix/waydroid-image";
 
   # La imagen ATV A16 QPR2 habilita el camino V4L2 recomendado por la wiki.
   # La marca evita borrar datos en reconstrucciones normales.
