@@ -21,7 +21,7 @@
 
     # El primer despliegue sustituye Android 13 y sus datos por la imagen ATV.
     ${pkgs.coreutils}/bin/rm -rf -- /var/lib/waydroid "$datosUsuario"
-    ${pkgs.coreutils}/bin/install -d -m 0755 /var/lib/waydroid
+    ${pkgs.coreutils}/bin/install -d -m 0755 /var/lib/waydroid /var/lib/korunix
 
     export HOME=/root
     ${pkgs.waydroid-nftables}/bin/waydroid init -f \
