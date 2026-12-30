@@ -17,7 +17,10 @@
     fi
 
     echo "Korunix: preparando Waydroid $imagen; se eliminarán los datos Android anteriores."
-    ${pkgs.systemd}/bin/systemctl stop waydroid-container.service 2>/dev/null || true
+    estadoContenedor="$(${pkgs.systemd}/bin/systemctl show -p ActiveState --value waydroid-container.service 2>/dev/null || true)"
+    if [ "$estadoContenedor" = "active" ]; then
+      ${pkgs.systemd}/bin/systemctl stop waydroid-container.service
+    fi
 
     # El primer despliegue sustituye Android 13 y sus datos por la imagen ATV.
     ${pkgs.coreutils}/bin/rm -rf -- /var/lib/waydroid "$datosUsuario"
