@@ -336,6 +336,7 @@
         enabled = true;
         mode = equipo.pantalla.modo;
         scale = equipo.pantalla.escala;
+        position = equipo.pantalla.posicion;
       };
     };
   });
@@ -368,13 +369,15 @@ in lib.mkIf (equipo.habilitarUmbriel or false) {
       ${umbrielConfig} \
       "$config_dir/config.toml"
 
-    if [ ! -e "$config_dir/outputs.toml" ]; then
-      install -m 0644 \
-        -o ${usuario.name} \
-        -g ${usuario.group} \
-        ${umbrielOutputs} \
-        "$config_dir/outputs.toml"
+    # La posición de eDP-1 es gestionada por Korunix y se restaura en cada rebuild.
+    if [ -f "$config_dir/outputs.toml" ] && [ ! -e "$config_dir/outputs.toml.pre-korunix-umbriel" ]; then
+      cp -p "$config_dir/outputs.toml" "$config_dir/outputs.toml.pre-korunix-umbriel"
     fi
+    install -m 0644 \
+      -o ${usuario.name} \
+      -g ${usuario.group} \
+      ${umbrielOutputs} \
+      "$config_dir/outputs.toml"
 
     # Quitar los colores de la barra de título de la paleta anterior.
     if [ -f "$config_dir/noctalia.toml" ]; then
