@@ -43,8 +43,10 @@ ellas la traducción ARM cuando una aplicación Android la necesite.
 
 ## Ubicación
 
-El host habilita GeoClue2 y ADB. GNOME tiene el proveedor de ubicación
-habilitado por dconf, y el usuario pertenece a `adbusers`.
+El host habilita GeoClue2 y ya incluye `android-tools`. Se declara el grupo
+`adbusers` para depuración USB cuando corresponda. Para Waydroid, ADB se
+conecta por TCP al invitado y no requiere un daemon privilegiado en el host.
+GNOME tiene el proveedor de ubicación habilitado por dconf.
 
 Para terminar el puente de ubicación dentro del contenedor, la wiki de NixOS
 también requiere inicializar Geobridge una vez en Android. Se hace después de
