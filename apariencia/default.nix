@@ -1,5 +1,6 @@
 {
   config,
+  equipo,
   lib,
   pkgs,
   ...
@@ -56,6 +57,7 @@ in {
     gnomeExtensions.runcat
     gnomeExtensions.legacy-gtk3-theme-scheme-auto-switcher
     gnome-extension-manager
+    snapshot
     gjsOsk
   ];
 
@@ -76,6 +78,17 @@ in {
         mv -- "$origen" "$destino/"
       fi
     ' bash ${lib.escapeShellArg usuario.home} ${lib.escapeShellArg uuidOsk}
+  '';
+
+  # Mantener eDP-1 debajo de los monitores externos en GNOME.
+  # Se modifica cada configuración que GNOME ya haya registrado en monitors.xml.
+  system.activationScripts.korunixGnomeMonitorLayout.text = ''
+    archivo=${lib.escapeShellArg "${usuario.home}/.config/monitors.xml"}
+    if [ -f "$archivo" ]; then
+      ${pkgs.util-linux}/bin/runuser -u ${lib.escapeShellArg usuario.name} -- \
+        ${pkgs.python3}/bin/python ${./escritorios/gnome-monitors.py} \
+        "$archivo" ${lib.escapeShellArg equipo.pantalla.nombre}
+    fi
   '';
 
   programs.dconf.enable = true;
@@ -119,6 +132,16 @@ in {
           name = "Ptyxis";
           command = "ptyxis";
           binding = "<Control><Alt>t";
+        };
+
+        # No bloquear los dispositivos de cámara desde la política de privacidad.
+        "org/gnome/desktop/privacy" = {
+          disable-camera = false;
+        };
+
+        # GeoClue queda disponible para el reenvío de ubicación a Waydroid.
+        "org/gnome/system/location" = {
+          enabled = true;
         };
 
         "org/gnome/desktop/a11y/applications" = {

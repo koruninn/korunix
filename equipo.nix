@@ -21,5 +21,7 @@
     nombre = "eDP-1";
     modo = "1920x1080@120";
     escala = 1.0;
+    # Ubicar la pantalla integrada debajo del área externa (coordenadas lógicas).
+    posicion = [0 1080];
   };
 }
