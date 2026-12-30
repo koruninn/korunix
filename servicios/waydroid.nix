@@ -74,7 +74,7 @@ in {
 
   # Grupos y reglas udev para cámaras USB/PTP y escáneres.
   programs.gphoto2.enable = true;
-  services.saned.enable = true;
+  hardware.sane.enable = true;
 
   # Waydroid Helper instala las políticas D-Bus y ambas unidades systemd.
   systemd.packages = [pkgs.waydroid-helper];
@@ -111,6 +111,8 @@ in {
       Type = "oneshot";
       ExecStart = "${inicializarWaydroid}";
       RemainAfterExit = true;
+      Restart = "on-failure";
+      RestartSec = "30s";
       TimeoutStartSec = "45min";
     };
   };
